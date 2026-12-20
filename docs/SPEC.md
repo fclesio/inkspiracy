@@ -168,4 +168,4 @@ A printer test page: white paper, black Helvetica or Arial, left-aligned.
 ## 12. Open decisions
 
 1. **Price.** Proposed: free, with an optional "donate what you saved on ink" link.
-2. **Source code.** Open or private? Open makes the privacy promise checkable.
+2. **Source code.** Decided on 2026-12-20: private for now.
