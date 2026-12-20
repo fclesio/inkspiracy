@@ -8,13 +8,14 @@ Status: first working version. See [docs/SPEC.md](docs/SPEC.md).
 
 ## Run it
 
-No build step, no install. Browsers block script modules opened straight from disk, so serve the folder:
+Needs [uv](https://docs.astral.sh/uv/). It creates a local `.venv` on the first run; nothing is installed system-wide.
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+make run            # http://127.0.0.1:8000
+make run PORT=9000  # another port
 ```
 
-Then open http://127.0.0.1:8000. To publish, copy the folder to any static host.
+Python only serves the files on your computer; the site itself is static. To publish, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and `vendor/` to any static host.
 
 ## Files
 
@@ -24,4 +25,5 @@ Then open http://127.0.0.1:8000. To publish, copy the folder to any static host.
 - `convert.js`: writes the new PDF
 - `image.js`: opens images as one-page PDFs
 - `zip.js`: packs several page images into one download
+- `serve.py`, `Makefile`, `pyproject.toml`, `uv.lock`: local server
 - `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified

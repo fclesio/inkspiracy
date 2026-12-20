@@ -1,0 +1,9 @@
+[project]
+name = "inkspiracy"
+version = "0.1.0"
+description = "Local server for the Inkspiracy site"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
