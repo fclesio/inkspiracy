@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Inkspiracy: print with less ink</title>
+<meta name="description" content="Make any PDF or image lighter, or print it in one color. Free. Your file never leaves your computer.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <section class="controls" aria-label="Settings">
+    <header>
+      <h1>Inkspiracy</h1>
+      <p>They want your ink. Keep it.</p>
+    </header>
+
+    <p class="intro">Makes a PDF or image lighter, or one color, so it prints with less ink.</p>
+
+    <p>
+      <button type="button" id="choose">Choose a file</button>
+      <span id="hint">or drop it anywhere. PDF, JPG, PNG, WebP, GIF, SVG</span>
+      <input type="file" id="file" accept="application/pdf,.pdf,image/*" hidden>
+    </p>
+    <p id="message" role="status"></p>
+
+    <fieldset id="settings" disabled>
+      <legend>Print it in</legend>
+      <div id="colors"></div>
+      <label for="level">Ink level <output id="levelText" for="level">55%</output></label>
+      <input type="range" id="level" min="20" max="100" step="5" value="55">
+      <p id="warning"></p>
+      <p id="estimate" aria-live="polite"></p>
+      <div class="save">
+        <button type="button" id="download">Download</button>
+        <label for="format">as</label>
+        <select id="format">
+          <option value="pdf">PDF</option>
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <p class="small">Your file never leaves your computer.</p>
+  </section>
+
+  <section class="preview" aria-label="Preview">
+    <div class="sheet" id="sheet">
+      <canvas id="canvas" role="img" aria-label="Page preview" hidden></canvas>
+      <p id="empty">Your page shows up here.</p>
+    </div>
+    <div class="pager" id="pager" hidden>
+      <button type="button" id="previous" aria-label="Previous page">&lt;</button>
+      <span id="pageText"></span>
+      <button type="button" id="next" aria-label="Next page">&gt;</button>
+      <label><input type="checkbox" id="original"> Show original</label>
+    </div>
+  </section>
+</main>
+
+<noscript>Inkspiracy does all its work in your browser, so it needs JavaScript.</noscript>
+</body>
+</html>
