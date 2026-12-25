@@ -4,6 +4,8 @@ They want your ink. Keep it.
 
 A browser-only tool that makes PDFs and images lighter or single-color so they use less ink. Files never leave your computer.
 
+**Use it now: https://inkspiracy.flavioclesio.workers.dev**
+
 Status: first working version. See [docs/SPEC.md](docs/SPEC.md).
 
 ## Run it
