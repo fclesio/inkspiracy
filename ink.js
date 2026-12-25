@@ -36,8 +36,9 @@ export function measure(pixels) {
 }
 
 // Fraction of ink saved. Negative means the new version uses more.
-export function saving({ ink, dark }, color, level) {
-  if (!ink) return null;
-  if (color === "original") return 1 - level;
-  return 1 - (level * dark * COLORS[color].cartridges) / ink;
+// "page" is what gets recolored: the original, or its cleaned scan.
+export function saving(original, page, color, level) {
+  if (!original.ink) return null;
+  const used = color === "original" ? page.ink : page.dark * COLORS[color].cartridges;
+  return 1 - (level * used) / original.ink;
 }

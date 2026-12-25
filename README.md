@@ -37,6 +37,7 @@ Without Docker, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and 
 - `ink.js`: color and ink-saving math
 - `convert.js`: writes the new PDF
 - `image.js`: opens images as one-page PDFs
+- `scan.js`: scan mode, turns a gray photo background white
 - `zip.js`: packs several page images into one download
 - `serve.py`, `Makefile`: local server
 - `Dockerfile`: self-hosting

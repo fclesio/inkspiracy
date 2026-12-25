@@ -66,8 +66,11 @@ legend { padding: 0; font-weight: bold; }
 #colors label { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
 #colors input { margin: 0; }
 #colors span { margin-left: auto; font-size: 13px; }
-label[for="level"] { display: flex; justify-content: space-between; font-weight: bold; }
-#level { width: 100%; margin: 4px 0 10px; }
+label[for="level"], label[for="dpi"] { display: flex; justify-content: space-between; font-weight: bold; }
+#level, #dpi { width: 100%; margin: 4px 0 10px; }
+#dpiText { font-size: 14px; font-weight: normal; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.check input { margin: 0; }
 #estimate { font-weight: bold; }
 #estimate:empty, #warning:empty, #message:empty { display: none; }
 #message { overflow-wrap: anywhere; }
@@ -110,16 +113,18 @@ canvas { max-width: 100%; max-height: 100%; outline: 1px solid #bbb; }
   #colors span { display: none; }
 }
 
-@media (max-height: 610px) {
-  .intro { display: none; }
-}
 @media (max-height: 700px) {
+  .intro { display: none; }
   main { padding-top: 12px; }
   h1 { font-size: 32px; }
   header p { margin-bottom: 8px; font-size: 17px; }
   p { margin-bottom: 7px; }
   #colors { margin: 2px 0 6px; }
-  #level { margin: 2px 0 6px; }
+  #level, #dpi { margin: 2px 0 6px; }
+  .check { margin-bottom: 4px; }
+  #colors label { padding: 0; }
+  button { padding: 5px 12px; }
+  select { padding: 5px; }
 }
 
 /* Phones: no room side by side, so the preview fills what is left below. */
@@ -129,4 +134,8 @@ canvas { max-width: 100%; max-height: 100%; outline: 1px solid #bbb; }
   .preview { flex: 1; }
   h1 { font-size: 28px; }
   header p { margin-bottom: 6px; font-size: 16px; }
+  .intro, #hint { display: none; }
+  #colors { grid-template-columns: repeat(3, 1fr); }
+  button { padding: 5px 12px; }
+  p { margin-bottom: 6px; }
 }

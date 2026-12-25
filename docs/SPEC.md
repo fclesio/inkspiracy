@@ -43,6 +43,8 @@ One page, three states. No page loads between them.
 |---|---|---|
 | Print it in | Keep original colors, Black, Cyan, Magenta, Red, Blue, Green | Black |
 | Ink level | 20% to 100%, step 5 | 55% |
+| Scan mode | On or off. Turns the gray background of a photographed page white | Off |
+| Resolution | 72 to 400 dpi. Images stop at their own resolution. Used for PNG, JPG and scan mode | 200 dpi; full size for images |
 | Save as | PDF, PNG, JPG | Same kind as the file opened: PDF, JPG for JPEG, PNG for other images |
 | Preview | "Show original" checkbox, previous / next page | New version, page 1 |
 
@@ -55,15 +57,16 @@ One page, three states. No page loads between them.
 
 - F1. Open one PDF or image: JPG, PNG, WebP, GIF, BMP, SVG, AVIF. HEIC and TIFF open only where the browser supports them; Chrome does not, and the site says so.
 - F2. Convert every page to the chosen color and ink level.
-- F3. In PDFs, keep text selectable and vector art sharp. Never turn pages into images unless the user saves as PNG or JPG.
+- F3. In PDFs, keep text selectable and vector art sharp. Never turn pages into images unless the user saves as PNG or JPG or turns on scan mode.
 - F4. Update the preview within 300 ms of a control change on a typical A4 page.
 - F5. Show the estimated ink saving for the whole file, always as "About N%".
 - F6. Keep page size, rotation and page order unchanged.
 - F7. Explain failures in plain words: password-protected, unreadable, unsupported image, too large. Limits are 50 MB and 200 pages.
 - F8. Make no network request that contains the file, its name or its contents.
 - F9. Converting and saving work with the network switched off once the page has loaded. Some previews (Asian text, unusual image types) first need one more file from the site.
-- F10. Save as PDF, PNG or JPG. PDF pages become images at 200 dpi; several pages arrive in one ZIP. Images keep their pixel size, up to 16 megapixels.
+- F10. Save as PDF, PNG or JPG. PDF pages become images at 200 dpi unless the user changes it; several pages arrive in one ZIP. Images keep their pixel size by default, up to 16 megapixels.
 - F11. The page never scrolls. At 1270 x 620 and above, everything stays visible.
+- F12. Scan mode evens out gray backgrounds and soft shadows to white. It does not crop or straighten the page.
 
 **Later**
 

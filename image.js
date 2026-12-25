@@ -3,7 +3,7 @@
 import { PDFDocument } from "./vendor/pdf-lib/pdf-lib.esm.min.js";
 
 const IMAGE_NAME = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|heic|heif|tiff?)$/i;
-const MAX_PIXELS = 16_000_000; // above A4 at 300 dpi, and the most some phones can draw
+export const MAX_PIXELS = 16_000_000; // above A4 at 300 dpi, and the most some phones can draw
 const LONGEST_SIDE = 842;      // A4 height in points
 
 export const isImage = (file) => file.type.startsWith("image/") || IMAGE_NAME.test(file.name);
@@ -38,6 +38,19 @@ export async function imageToPdf(file) {
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+// Builds a PDF from page images made one at a time, keeping each page's size in points.
+export async function imagesToPdf(count, pageImage) {
+  const doc = await PDFDocument.create();
+  for (let number = 1; number <= count; number++) {
+    const { image, width, height } = await pageImage(number);
+    const picture = await doc.embedJpg(await (await toBlob(image, "jpg")).arrayBuffer());
+    image.width = 0; // free the memory now, long files add up
+    doc.addPage([width, height]).drawImage(picture, { x: 0, y: 0, width, height });
+    await picture.embed();
+  }
+  return doc.save();
 }
 
 export function toBlob(canvas, format) {
