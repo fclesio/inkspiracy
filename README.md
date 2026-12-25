@@ -6,7 +6,7 @@ A browser-only tool that makes PDFs and images lighter or single-color so they u
 
 **Use it now: https://inkspiracy.flavioclesio.workers.dev**
 
-Version 0.1.1. See [docs/SPEC.md](docs/SPEC.md).
+Version 0.1.2. See [docs/SPEC.md](docs/SPEC.md).
 
 ## Run it
 
