@@ -27,3 +27,7 @@ Python only serves the files on your computer; the site itself is static. To pub
 - `zip.js`: packs several page images into one download
 - `serve.py`, `Makefile`, `pyproject.toml`, `uv.lock`: local server
 - `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified
+
+## License
+
+[MIT](LICENSE). The libraries, fonts and other files in `vendor/` keep their own licenses, included next to them.
