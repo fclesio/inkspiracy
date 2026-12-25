@@ -1,17 +1,34 @@
-import * as pdfjs from "./vendor/pdfjs/pdf.min.mjs";
 import { COLORS, tint, measure, saving } from "./ink.js";
-import { convert, inspect } from "./convert.js";
-import { imageToPdf, imagesToPdf, isImage, toBlob, MAX_PIXELS } from "./image.js";
 import { cleanScan } from "./scan.js";
 import { zip } from "./zip.js";
 
-const assets = new URL("./vendor/pdfjs/", import.meta.url).href;
-pdfjs.GlobalWorkerOptions.workerSrc = `${assets}pdf.worker.min.mjs`;
+const assets = new URL("./vendor/pdfjs-6.5.438/", import.meta.url).href;
+
+// The libraries are large, so they load after the page already responds. A file
+// opened before they arrive waits for them. One worker serves every file.
+let pdfjs, worker, convert, inspect, imageToPdf, imagesToPdf, toBlob;
+const libraries = loadLibraries();
+libraries.catch(console.error);
+
+async function loadLibraries() {
+  const port = new Worker(`${assets}pdf.worker.min.mjs`, { type: "module" });
+  const broken = new Promise((_, reject) => {
+    port.addEventListener("error", () => reject(new Error("The PDF worker did not load")), { once: true });
+  });
+  broken.catch(() => {});
+  [pdfjs, { convert, inspect }, { imageToPdf, imagesToPdf, toBlob }] = await Promise.race([broken, Promise.all([
+    import("./vendor/pdfjs-6.5.438/pdf.min.mjs"), import("./convert.js"), import("./image.js"),
+  ])]);
+  worker = new pdfjs.PDFWorker({ port });
+  return { broken };
+}
 
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_PAGES = 200;
 const SAMPLE_PAGES = 30;
 const DEFAULT_DPI = 200;
+const IMAGE_NAME = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|heic|heif|tiff?)$/i;
+const MAX_PIXELS = 16_000_000; // the most some phones can draw
 const MAX_DPI = 400; // an A4 page at 400 dpi just fits in MAX_PIXELS
 
 const $ = (id) => document.getElementById(id);
@@ -40,6 +57,7 @@ for (const [id, { label, cartridges }] of Object.entries(COLORS)) {
 
 const color = () => document.querySelector("input[name=color]:checked").value;
 const level = () => Number($("level").value) / 100;
+const isImage = (file) => file.type.startsWith("image/") || IMAGE_NAME.test(file.name);
 const scanning = () => $("scan").checked;
 const savesPixels = () => scanning() || $("format").value !== "pdf";
 
@@ -75,22 +93,27 @@ async function open(file) {
   let pdf;
   try {
     if (file.size > MAX_BYTES) throw plainError("That file is over 50 MB. Try a smaller one.");
+    const { broken } = await libraries.catch(() => {
+      throw plainError("Inkspiracy didn't finish loading. Check your connection, reload the page and try again.");
+    });
+    if (id !== loadId) return;
     let bytes, fullScale = null, format = "pdf";
     if (isImage(file)) {
-      ({ bytes, exportScale: fullScale, format } = await imageToPdf(file).catch((error) => {
+      ({ bytes, exportScale: fullScale, format } = await imageToPdf(file, MAX_PIXELS).catch((error) => {
         console.error(error);
         throw plainError("This browser can't open that image. Try a JPG or PNG copy.");
       }));
     } else {
       bytes = new Uint8Array(await file.arrayBuffer());
     }
-    pdf = await pdfjs.getDocument({
+    pdf = await Promise.race([broken, pdfjs.getDocument({
+      worker,
       data: bytes.slice(),
       cMapUrl: `${assets}cmaps/`,
       standardFontDataUrl: `${assets}standard_fonts/`,
       wasmUrl: `${assets}wasm/`,
       iccUrl: `${assets}iccs/`,
-    }).promise;
+    }).promise]);
     if (pdf.numPages > MAX_PAGES) throw plainError(`That file has ${pdf.numPages} pages. The limit is ${MAX_PAGES}.`);
     const { signed } = await inspect(bytes);
     if (id !== loadId) return void pdf.loadingTask.destroy();

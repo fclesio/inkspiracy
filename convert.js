@@ -3,7 +3,7 @@
 
 import {
   PDFDocument, PDFName, PDFDict, PDFArray, PDFStream, PDFNumber, PDFRef,
-} from "./vendor/pdf-lib/pdf-lib.esm.min.js";
+} from "./vendor/pdf-lib-1.17.1/pdf-lib.esm.min.js";
 import { tint } from "./ink.js";
 
 const name = (text) => PDFName.of(text);

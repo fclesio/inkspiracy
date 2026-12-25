@@ -41,7 +41,8 @@ Without Docker, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and 
 - `zip.js`: packs several page images into one download
 - `serve.py`, `Makefile`: local server
 - `Dockerfile`: self-hosting
-- `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified
+- `_headers`: browser caching on Cloudflare; other hosts ignore it
+- `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified. Folder names carry the version: change them on every update, because browsers keep these files for a year
 
 ## License
 

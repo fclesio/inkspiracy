@@ -1,14 +1,10 @@
 // Turns an image into a one-page PDF, so images and PDFs share one path through the app.
 
-import { PDFDocument } from "./vendor/pdf-lib/pdf-lib.esm.min.js";
+import { PDFDocument } from "./vendor/pdf-lib-1.17.1/pdf-lib.esm.min.js";
 
-const IMAGE_NAME = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|heic|heif|tiff?)$/i;
-export const MAX_PIXELS = 16_000_000; // above A4 at 300 dpi, and the most some phones can draw
-const LONGEST_SIDE = 842;      // A4 height in points
+const LONGEST_SIDE = 842; // A4 height in points
 
-export const isImage = (file) => file.type.startsWith("image/") || IMAGE_NAME.test(file.name);
-
-export async function imageToPdf(file) {
+export async function imageToPdf(file, maxPixels) {
   const isSvg = file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
   const isJpeg = file.type === "image/jpeg";
   const url = URL.createObjectURL(file);
@@ -19,7 +15,7 @@ export async function imageToPdf(file) {
     const { naturalWidth: w, naturalHeight: h } = image;
     if (!w || !h) throw new Error("Image has no size");
 
-    const scale = Math.min(isSvg ? 3000 / Math.max(w, h) : 1, Math.sqrt(MAX_PIXELS / (w * h)));
+    const scale = Math.min(isSvg ? 3000 / Math.max(w, h) : 1, Math.sqrt(maxPixels / (w * h)));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(w * scale));
     canvas.height = Math.max(1, Math.round(h * scale));
