@@ -15,7 +15,18 @@ make run            # http://127.0.0.1:8000
 make run PORT=9000  # another port
 ```
 
-Python only serves the files on your computer; the site itself is static. To publish, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and `vendor/` to any static host.
+Python only serves the files on your computer; the site itself is static.
+
+## Self-host
+
+With Docker:
+
+```bash
+docker build -t inkspiracy https://github.com/fclesio/inkspiracy.git
+docker run --rm -p 8080:8080 inkspiracy   # http://localhost:8080
+```
+
+Without Docker, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and `vendor/` to any static host. There is no build step. The host must serve `.js` and `.mjs` files as JavaScript.
 
 ## Files
 
@@ -26,6 +37,7 @@ Python only serves the files on your computer; the site itself is static. To pub
 - `image.js`: opens images as one-page PDFs
 - `zip.js`: packs several page images into one download
 - `serve.py`, `Makefile`: local server
+- `Dockerfile`: self-hosting
 - `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified
 
 ## License
