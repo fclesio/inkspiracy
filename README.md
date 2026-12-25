@@ -8,7 +8,7 @@ Status: first working version. See [docs/SPEC.md](docs/SPEC.md).
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/). It creates a local `.venv` on the first run; nothing is installed system-wide.
+Needs Python 3. Nothing to install.
 
 ```bash
 make run            # http://127.0.0.1:8000
@@ -25,7 +25,7 @@ Python only serves the files on your computer; the site itself is static. To pub
 - `convert.js`: writes the new PDF
 - `image.js`: opens images as one-page PDFs
 - `zip.js`: packs several page images into one download
-- `serve.py`, `Makefile`, `pyproject.toml`, `uv.lock`: local server
+- `serve.py`, `Makefile`: local server
 - `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified
 
 ## License
