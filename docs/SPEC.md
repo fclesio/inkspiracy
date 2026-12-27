@@ -157,7 +157,7 @@ A printer test page: white paper, black Helvetica or Arial, left-aligned.
 2. **More real files.** At least 20 varied ones: scans, photos, slides, filled forms, rotated and CMYK pages. Open results in Acrobat, Chrome and Preview.
 3. **Other browsers.** Safari, Firefox, Edge, one iPhone and one Android phone.
 4. **Accessibility check.** Keyboard only, screen reader, contrast, 200% zoom. Zoom matters most, because a page that never scrolls can hide controls.
-5. **Automated tests.** The checks so far ran from throwaway scripts; move them into the project.
+5. **Automated tests.** Done on 2026-12-27 for the ink math, the PDF writer, scan mode and the ZIP writer: `make test`, also on every push. The page itself (`app.js`) and opening images (`image.js`) are still checked by hand.
 6. **Go live.** Decide section 12, publish to a static host, add a short privacy note.
 
 **After launch:** thinner lines, then the rest of "Later" in section 4, guided by what people ask for.

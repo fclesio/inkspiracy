@@ -19,6 +19,14 @@ make run PORT=9000  # another port
 
 Python only serves the files on your computer; the site itself is static.
 
+## Test it
+
+```bash
+make test   # needs Node 22 or newer, nothing to install
+```
+
+GitHub runs the same tests on every push.
+
 ## Self-host
 
 With Docker:
@@ -41,6 +49,7 @@ Without Docker, copy `index.html`, `style.css`, `icon.svg`, the `.js` files and 
 - `zip.js`: packs several page images into one download
 - `serve.py`, `Makefile`: local server
 - `Dockerfile`: self-hosting
+- `test/`: automated tests of the ink math, the PDF writer, scan mode and the ZIP writer
 - `_headers`: browser caching on Cloudflare; other hosts ignore it
 - `vendor/`: PDF.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), unmodified. Folder names carry the version: change them on every update, because browsers keep these files for a year
 
